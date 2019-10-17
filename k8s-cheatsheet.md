@@ -58,6 +58,19 @@ spec:
 
 ### Scheduling
 
+Scheduler service runs as pod on the controller node.
+
+There can be multiple schedulers running in a cluster. An example is to run a second instance of the default scheduler with a different `--scheduler-name` argument.
+
+Specifying the scheduler in pod definition:
+```
+spec:
+  containers: [...]
+  schedulerName: my-scheduler
+```
+Scheduler logs can be viewed by printing the scheduler pod logs 
+Scheduling events can be viewed with `kubectl get events`.
+
 ### Taints
 
 `kubectl taint node node01 taintkey=taintvalue:effect`
