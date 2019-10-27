@@ -95,3 +95,36 @@ spec:
 Managed by kubectl from manifest files on disk. Mirror objects created in kube-api.
 
 Pods names end with `-master`.
+
+### Multi container pods
+3 patterns: sidecar, ambassador and adapter
+
+### Initcontainers
+
+Are run sequentially at the start of the pod and every such container has to finish successfully (exit 0), or the whole pod is restarted.
+
+```
+apiVersion: v1
+kind: Pod
+metadata: ...
+spec:
+  containers:
+  - name: myapp-container ...
+  initContainers:
+  - name: init-myservice
+    image: busybox
+    command: ['sh', '-c', 'git clone foo']
+```
+
+### Node maintenance
+
+`kubectl drain <node>` removes all pods from the node, starts them elsewhere and makes the node unschedulable (cordons)
+
+`kubectl cordon <node>` makes the node unschedulable, but does not evict already running pods from it
+
+`kubectl uncordon <node>` reverts the cordon mode
+
+### k8s versions and upgrades
+
+Kube-apiserver has to be the component with the highest k8s version in the cluster.
+The upgrade procedure is to upgrade the apiserver first and then the rest of the components (in terms of nodes: the master first and then the workers). K8s project supports 3 latest minor versions.
