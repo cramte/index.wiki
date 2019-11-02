@@ -128,3 +128,23 @@ spec:
 
 Kube-apiserver has to be the component with the highest k8s version in the cluster.
 The upgrade procedure is to upgrade the apiserver first and then the rest of the components (in terms of nodes: the master first and then the workers). K8s project supports 3 latest minor versions.
+
+## Security
+
+Authn
+ * Files:
+  *  Username+token
+  * Username+password
+ * Client cert
+ * External (LDAP)
+ * Service accounts
+
+Authz
+ * RBAC
+ * Attribute-BAC (ABAC)
+ * Node authz
+ * webhook mode
+
+Users are not managed by k8s, but by external providers. Service accounts are managed by k8s API. 
+
+`--basic-auth-file`: apiserver param, points to CSV with users and passwords
