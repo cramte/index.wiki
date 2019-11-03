@@ -9,11 +9,11 @@
 
 `kubectl scale --replicas 5 replicaset new-replica-set`
 
-kubectl create service
+`kubectl create service`
 
-kubectl expose : creates service
+`kubectl expose`: creates service
 
-
+`kubectl get pods --selector somelabel=somevalue,otherlabel=othervalue`: lists only pods matching a label
 
 ### kubectl run
 `kubectl run --generator=run-pod/v1 nginx --image=nginx --dry-run -o yaml`
@@ -98,7 +98,7 @@ spec:
 Scheduler logs can be viewed by printing the scheduler pod logs 
 Scheduling events can be viewed with `kubectl get events`.
 
-## Manual scheduling
+#### Manual scheduling
 
 Target node can be specified during Pod creation:
 ```
