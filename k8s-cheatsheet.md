@@ -12,6 +12,10 @@
 
 `kubectl run --generator=deployment/v1beta1 nginx --image=nginx --dry-run --replicas=4 -o yaml`
 
+### JSONPath
+Pod names separated with newlines:
+`kubectl get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}'`
+
 ### Pods
 
 ### Deployments
