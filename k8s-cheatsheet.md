@@ -98,6 +98,35 @@ spec:
 Scheduler logs can be viewed by printing the scheduler pod logs 
 Scheduling events can be viewed with `kubectl get events`.
 
+## Manual scheduling
+
+Target node can be specified during Pod creation:
+```
+spec:
+  nodeName: node01
+```
+This can be set only at creation, changes made using `kubectl edit` will result in errors. To change the Pod node assignment during runtime, you need to create a Binding object. This is not supported by `kubectl`, so you need to use raw REST calls:
+```
+binding.json:
+{
+   "apiVersion":"v1",
+   "kind":"Binding",
+   "metadata": {
+      "name":"nginx"
+   },
+   "target": {
+      "apiVersion":"v1",
+      "kind":"Node",
+      "name":"node1"
+   }
+}
+
+curl -X POST http://127.0.0.1:8080/api/v1/namespaces/default/pods/nginx/binding \
+  -H "Content-Type: application/json" \
+  -d @binding.json
+
+```
+
 ### Taints
 
 `kubectl taint node node01 taintkey=taintvalue:effect`
