@@ -7,6 +7,8 @@
 
 `kubectl get pods -o wide`
 
+`kubectl scale --replicas 5 replicaset new-replica-set`
+
 ### kubectl run
 `kubectl run --generator=run-pod/v1 nginx --image=nginx --dry-run -o yaml`
 
@@ -59,6 +61,16 @@ spec:
         - name: frontend
           image: nginx
 ```
+
+### Services
+
+Types:
+* ClusterIP: internal cluster virtual IP
+* NodePort: exposed on the same port on all cluster nodes
+
+### Namespaces
+
+Internal cluster DNS entries, namespace-scoped: `<service-name>.<namespace>.svc.cluster.local`
 
 ### Scheduling
 
@@ -133,7 +145,7 @@ spec:
 Kube-apiserver has to be the component with the highest k8s version in the cluster.
 The upgrade procedure is to upgrade the apiserver first and then the rest of the components (in terms of nodes: the master first and then the workers). K8s project supports 3 latest minor versions.
 
-## Security
+### Security
 
 Authn
  * Files:
