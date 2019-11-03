@@ -9,6 +9,12 @@
 
 `kubectl scale --replicas 5 replicaset new-replica-set`
 
+kubectl create service
+
+kubectl expose : creates service
+
+
+
 ### kubectl run
 `kubectl run --generator=run-pod/v1 nginx --image=nginx --dry-run -o yaml`
 
@@ -67,6 +73,11 @@ spec:
 Types:
 * ClusterIP: internal cluster virtual IP
 * NodePort: exposed on the same port on all cluster nodes
+
+Params:
+* Port: this port can be used by other pods in the cluster to reach the service
+* targetPort: this is the actual port the app is listening on
+* nodePort: (if svc type is NodePort) the port bound on nodes, accessible to external clients
 
 ### Namespaces
 
