@@ -145,6 +145,8 @@ spec:
       effect: effect
 ```
 
+Remove taint: `kubectl taint node node01 taintkey-`
+
 ### Affinity
 
 ### Static pods
