@@ -1,0 +1,1 @@
+Curriculum: https://raw.githubusercontent.com/cncf/curriculum/master/CKA_Curriculum_v1.19.pdf
